@@ -15,5 +15,5 @@ export default async function handler(req,res) {
       await mail.sendMail({from:process.env.EMAIL_USER,to:email,subject:"TM&CAM verification code",text:"Your verification code is "+otp+". It expires in 10 minutes."});
     }
     return res.status(200).json({success:true});
-  } catch {return res.status(503).json({message:"Email service unavailable"});}
+  } catch (error) {return res.status(503).json({message:"Email service unavailable",code:error.code || "SMTP",smtpStatus:error.responseCode || null});}
 }
